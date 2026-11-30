@@ -2,24 +2,24 @@
 	"$schema": "./node_modules/lefthook/schema.json",
 	"pre-commit": {
 		"piped": true,
-		"commands": {
-			"oxlint": {
-				"priority": 1,
+		"jobs": [
+			{
+				"name": "oxlint",
 				"glob": "*.{js,ts,tsx}",
 				"run": "pnpm exec oxlint --fix {staged_files}",
 				"stage_fixed": true
 			},
-			"stylelint": {
-				"priority": 2,
+			{
+				"name": "stylelint",
 				"glob": "*.css",
 				"run": "pnpm exec stylelint --cache --fix {staged_files}",
 				"stage_fixed": true
 			},
-			"oxfmt": {
-				"priority": 3,
+			{
+				"name": "oxfmt",
 				"run": "pnpm exec oxfmt --write --no-error-on-unmatched-pattern {staged_files}",
 				"stage_fixed": true
 			}
-		}
+		]
 	}
 }
