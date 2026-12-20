@@ -24,6 +24,8 @@ COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY --chown=node:node patches ./patches
 
 ENV CI=true
+# Node.js is provided by the base image.
+ENV PNPM_CONFIG_RUNTIME=false
 
 RUN pnpm fetch
 
@@ -40,7 +42,7 @@ ARG NEXT_PUBLIC_REDMINE_ID
 # disable validation for runtime environment variables
 ENV ENV_VALIDATION=public
 
-RUN pnpm install --frozen-lockfile --offline --no-runtime
+RUN pnpm install --frozen-lockfile --offline
 
 ENV BUILD_MODE=standalone
 ENV NODE_ENV=production
