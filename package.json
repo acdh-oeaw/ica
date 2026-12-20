@@ -112,6 +112,11 @@
 			"name": "pnpm",
 			"version": "12.21.0",
 			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "^26.15.1",
+			"onFail": "download"
 		}
 	},
 	"engines": {
